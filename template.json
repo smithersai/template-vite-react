@@ -1,0 +1,12 @@
+{
+  "id": "vite-react",
+  "title": "Vite React TypeScript",
+  "description": "Modern React app with Vite, TypeScript, Vitest, and Testing Library.",
+  "tags": [
+    "react",
+    "vite",
+    "typescript",
+    "vitest",
+    "frontend"
+  ]
+}

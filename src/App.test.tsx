@@ -1,0 +1,18 @@
+import { render, screen, fireEvent } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { App } from "./App";
+
+test("renders heading", () => {
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "template-vite-react",
+  );
+});
+
+test("increments counter on click", () => {
+  render(<App />);
+  const button = screen.getByRole("button");
+  expect(button).toHaveTextContent("Count: 0");
+  fireEvent.click(button);
+  expect(button).toHaveTextContent("Count: 1");
+});
