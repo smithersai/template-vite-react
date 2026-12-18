@@ -12,7 +12,9 @@ test("renders heading", () => {
 test("increments counter on click", () => {
   render(<App />);
   const button = screen.getByRole("button");
+  expect(button).toHaveAttribute("type", "button");
   expect(button).toHaveTextContent("Count: 0");
   fireEvent.click(button);
   expect(button).toHaveTextContent("Count: 1");
+  expect(screen.getByText("1")).toHaveAttribute("aria-live", "polite");
 });
