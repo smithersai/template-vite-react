@@ -18,3 +18,13 @@ test("increments counter on click", () => {
   expect(button).toHaveTextContent("Count: 1");
   expect(screen.getByText("1")).toHaveAttribute("aria-live", "polite");
 });
+
+test("increments counter across repeated clicks", () => {
+  render(<App />);
+  const button = screen.getByRole("button");
+  fireEvent.click(button);
+  fireEvent.click(button);
+  fireEvent.click(button);
+  expect(button).toHaveTextContent("Count: 3");
+  expect(screen.getByText("3")).toHaveAttribute("aria-live", "polite");
+});
