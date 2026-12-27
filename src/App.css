@@ -34,7 +34,9 @@ body {
 }
 
 .starter button {
-  min-width: 9rem;
+  min-inline-size: min(9rem, 100%);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   min-height: 3rem;
   padding: 0.65rem 1.25rem;
   border: 1px solid transparent;
@@ -45,6 +47,12 @@ body {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+}
+
+.starter .action {
+  display: block;
+  font-size: 0.875em;
+  font-weight: 500;
 }
 
 .starter button:focus-visible {

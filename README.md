@@ -1,12 +1,23 @@
-# template-vite-react
+# React counter with Vite and TypeScript
 
-Minimal React application scaffolded with Vite, TypeScript, Vitest, and Testing Library. Includes a working component test out of the box.
+Use Node.js 24.15 or later on the 24.x line, or Node.js 26, with pnpm 10. From the project root, run
 
 ```sh
-pnpm install
-pnpm dev
+pnpm install --frozen-lockfile
 pnpm test
+pnpm build
+pnpm dev
 ```
+
+Open the local URL Vite prints. The counter starts at **Count: 0**. Press Tab to focus the button, then Enter or Space to add one. Refresh the page to reset it. Stop the server with Ctrl+C.
+
+If installation reports an unsupported Node.js engine, check `node --version` in the same terminal. The test environment uses jsdom, which requires a recent Node.js patch release.
+
+## Make a change
+
+Edit [App.tsx](src/App.tsx) to change the counter and [App.css](src/App.css) to adjust the light and dark themes. The button respects reduced motion. Keep a visible focus ring when changing the accent color.
+
+Run `pnpm test` to check the counter with Vitest and Testing Library. Run `pnpm build` to type-check the project and write a production build to `dist/`. Use `pnpm preview` to serve that build locally.
 
 ## Production bundle size
 
@@ -18,10 +29,10 @@ separately with Node's default gzip settings to estimate response body sizes.
 
 | Asset | Raw bytes | Raw limit | Gzip bytes | Gzip limit |
 | --- | ---: | ---: | ---: | ---: |
-| JavaScript | 218,832 | 230,000 | 67,648 | 71,500 |
-| CSS | 1,418 | 2,048 | 640 | 1,024 |
+| JavaScript | 218,893 | 230,000 | 67,670 | 71,500 |
+| CSS | 1,542 | 2,048 | 682 | 1,024 |
 
-These measurements use the locked dependencies and Node 24.22.3. The check
+These measurements use the locked dependencies and Node 26.5.0. The check
 fails for a missing build, missing JavaScript, or any exceeded limit.
 For intentional growth, review the per-file changes, adjust `budgets` in
 [scripts/check-bundle.mjs](scripts/check-bundle.mjs), update the table, and
