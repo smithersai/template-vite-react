@@ -5,7 +5,7 @@ import { App } from "./App";
 test("renders heading", () => {
   render(<App />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "template-vite-react",
+    "React counter",
   );
 });
 

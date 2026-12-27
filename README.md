@@ -29,7 +29,7 @@ separately with Node's default gzip settings to estimate response body sizes.
 
 | Asset | Raw bytes | Raw limit | Gzip bytes | Gzip limit |
 | --- | ---: | ---: | ---: | ---: |
-| JavaScript | 218,893 | 230,000 | 67,670 | 71,500 |
+| JavaScript | 218,887 | 230,000 | 67,665 | 71,500 |
 | CSS | 1,542 | 2,048 | 682 | 1,024 |
 
 These measurements use the locked dependencies and Node 26.5.0. The check
