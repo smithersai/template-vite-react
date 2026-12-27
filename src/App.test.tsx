@@ -14,9 +14,13 @@ test("increments counter on click", () => {
   const button = screen.getByRole("button");
   expect(button).toHaveAttribute("type", "button");
   expect(button).toHaveTextContent("Count: 0");
+  const counter = screen.getByText("0");
+  expect(counter).toHaveAttribute("aria-live", "polite");
+  expect(counter).toHaveAttribute("aria-atomic", "true");
   fireEvent.click(button);
   expect(button).toHaveTextContent("Count: 1");
-  expect(screen.getByText("1")).toHaveAttribute("aria-live", "polite");
+  expect(screen.getByText("1")).toBe(counter);
+  expect(counter).toHaveAttribute("aria-atomic", "true");
 });
 
 test("increments counter across repeated clicks", () => {
