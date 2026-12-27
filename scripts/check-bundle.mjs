@@ -1,0 +1,44 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+
+// Aggregate limits in bytes for the production starter. See README for the baseline.
+const budgets = {
+  JS: { raw: 230000, gzip: 71500 },
+  CSS: { raw: 2048, gzip: 1024 },
+};
+
+if (!existsSync("dist")) {
+  console.error("Missing dist. Run pnpm build first.");
+  process.exit(1);
+}
+
+const files = readdirSync("dist", { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile())
+  .map((entry) => join(entry.parentPath, entry.name))
+  .sort();
+
+for (const [kind, limit] of Object.entries(budgets)) {
+  const pattern = kind === "JS" ? /\.m?js$/i : /\.css$/i;
+  const assets = files.filter((file) => pattern.test(file));
+  if (kind === "JS" && !assets.length) {
+    console.error("No JavaScript found in dist. Run pnpm build first.");
+    process.exitCode = 1;
+  }
+
+  const total = { raw: 0, gzip: 0 };
+  for (const file of assets) {
+    const bytes = readFileSync(file);
+    const gzip = gzipSync(bytes).length;
+    console.log(`${file}: ${bytes.length} raw, ${gzip} gzip bytes`);
+    total.raw += bytes.length;
+    total.gzip += gzip;
+  }
+  console.log(`${kind}: ${total.raw} raw, ${total.gzip} gzip bytes`);
+  for (const metric of ["raw", "gzip"]) {
+    if (total[metric] > limit[metric]) {
+      console.error(`${kind} ${metric} exceeds budget: ${total[metric]} > ${limit[metric]} bytes`);
+      process.exitCode = 1;
+    }
+  }
+}
