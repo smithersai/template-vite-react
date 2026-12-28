@@ -21,18 +21,19 @@ const files = readdirSync("dist", { recursive: true, withFileTypes: true })
 for (const [kind, limit] of Object.entries(budgets)) {
   const pattern = kind === "JS" ? /\.m?js$/i : /\.css$/i;
   const assets = files.filter((file) => pattern.test(file));
-  if (kind === "JS" && !assets.length) {
-    console.error("No JavaScript found in dist. Run pnpm build first.");
-    process.exitCode = 1;
-  }
-
+  let hasJavaScript = false;
   const total = { raw: 0, gzip: 0 };
   for (const file of assets) {
     const bytes = readFileSync(file);
+    if (kind === "JS" && bytes.toString("utf8").trim()) hasJavaScript = true;
     const gzip = gzipSync(bytes).length;
     console.log(`${file}: ${bytes.length} raw, ${gzip} gzip bytes`);
     total.raw += bytes.length;
     total.gzip += gzip;
+  }
+  if (kind === "JS" && !hasJavaScript) {
+    console.error("No JavaScript found in dist. Run pnpm build first.");
+    process.exitCode = 1;
   }
   console.log(`${kind}: ${total.raw} raw, ${total.gzip} gzip bytes`);
   for (const metric of ["raw", "gzip"]) {

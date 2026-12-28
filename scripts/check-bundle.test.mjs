@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,4 +69,32 @@ test("enforces the gzip limit independently of raw size", () => {
   expect(result.status).toBe(1);
   expect(result.stderr).toContain("CSS gzip");
   expect(result.stderr).not.toContain("CSS raw");
+});
+
+test("rejects a build with only empty JavaScript chunks", () => {
+  const dir = join(cwd, "dist");
+  mkdirSync(dir);
+  writeFileSync(join(dir, "empty.js"), "");
+  writeFileSync(join(dir, "blank.mjs"), " \n\t");
+  expect(check().status).toBe(1);
+
+  writeFileSync(join(dir, "app.js"), "export {}");
+  expect(check().status).toBe(0);
+});
+
+test("the frontend budget includes HTML beyond the JS and CSS totals", () => {
+  mkdirSync(join(cwd, "dist"));
+  writeFileSync(join(cwd, "dist/main.js"), "export {}");
+  writeFileSync(join(cwd, "dist/index.html"), "a".repeat(250000));
+  expect(check().status).toBe(0);
+
+  // The aggregate checker resolves dist relative to its own location.
+  mkdirSync(join(cwd, "bench"));
+  copyFileSync(new URL("../bench/frontend.mjs", import.meta.url), join(cwd, "bench/frontend.mjs"));
+  const result = spawnSync(process.execPath, ["--experimental-vm-modules", "bench/frontend.mjs"], {
+    cwd,
+    encoding: "utf8",
+  });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("rawBytes exceeds the frontend budget");
 });

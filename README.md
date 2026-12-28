@@ -21,8 +21,16 @@ Run `pnpm test` to check the counter with Vitest and Testing Library. Run `pnpm 
 
 ## Production bundle size
 
-Run `pnpm install --frozen-lockfile` and `pnpm check:bundle` to rebuild and check the
-starter. Use `node scripts/check-bundle.mjs` to inspect an existing build.
+Run `pnpm install --frozen-lockfile` once. Both `pnpm build` and
+`pnpm check:bundle` rebuild the starter and run two checks. To inspect an
+existing build, use Node 24 or later and run both commands from this folder.
+
+```sh
+node scripts/check-bundle.mjs
+node --experimental-vm-modules bench/frontend.mjs
+```
+
+The first check measures JavaScript and CSS separately.
 The check totals all `.js`, `.mjs`, and `.css` files in `dist/`, including lazy
 chunks. It excludes source maps, HTML, and other assets. Each file is compressed
 separately with Node's default gzip settings to estimate response body sizes.
@@ -32,12 +40,17 @@ separately with Node's default gzip settings to estimate response body sizes.
 | JavaScript | 218,887 | 230,000 | 67,665 | 71,500 |
 | CSS | 1,542 | 2,048 | 682 | 1,024 |
 
-These measurements use the locked dependencies and Node 26.5.0. The check
-fails for a missing build, missing JavaScript, or any exceeded limit.
-For intentional growth, review the per-file changes, adjust `budgets` in
-[scripts/check-bundle.mjs](scripts/check-bundle.mjs), update the table, and
-rerun `pnpm check:bundle` and `pnpm test`. The regular `pnpm build` stays
-independent of the starter limits.
+These measurements use the locked dependencies and Node 26.5.0. Both checks
+require at least one JavaScript file with non-whitespace content.
+
+The [frontend budget](bench/frontend.md) combines JavaScript, CSS, HTML and
+WebAssembly. It allows 238,592 raw bytes, 74,240 gzip bytes and 53 ms of CPU
+time for JavaScript compilation.
+
+For intentional growth, review the per-file changes. Update the affected
+limits and measurements in [the asset check](scripts/check-bundle.mjs) and
+the table above, or in [the frontend check](bench/frontend.mjs) and its
+guide. Rerun `pnpm check:bundle` and `pnpm test`.
 
 ## Tested behavior
 
