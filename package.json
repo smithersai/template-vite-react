@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "check:bundle": "pnpm build && node scripts/check-bundle.mjs",
+    "build": "tsc -b && vite build && node scripts/check-bundle.mjs && node --experimental-vm-modules bench/frontend.mjs",
+    "check:bundle": "pnpm build",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b"
