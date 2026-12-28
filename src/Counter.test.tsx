@@ -9,10 +9,13 @@ test("a click on the nested live value reaches the button exactly once", () => {
   expect(screen.getByRole("button", { name: "Count: 1 Add one" })).toBeEnabled();
 });
 
-test("a parent rerender preserves the count and keyboard focus", () => {
+test("the native button stays in the tab order and keeps focus on rerender", () => {
   const view = render(<App />);
   const button = screen.getByRole("button");
+  expect(button).toBeInstanceOf(HTMLButtonElement);
+  expect(button.tabIndex).toBe(0);
   button.focus();
+  expect(button).toHaveFocus();
   fireEvent.click(button);
   view.rerender(<App />);
   expect(screen.getByRole("button", { name: "Count: 1 Add one" })).toHaveFocus();
