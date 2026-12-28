@@ -13,7 +13,15 @@ if (!existsSync("dist")) {
   process.exit(1);
 }
 
-const files = readdirSync("dist", { recursive: true, withFileTypes: true })
+const entries = readdirSync("dist", { recursive: true, withFileTypes: true });
+for (const entry of entries) {
+  if (entry.isSymbolicLink()) {
+    console.error(`Cannot measure linked build output: ${join(entry.parentPath, entry.name)}`);
+    process.exit(1);
+  }
+}
+
+const files = entries
   .filter((entry) => entry.isFile())
   .map((entry) => join(entry.parentPath, entry.name))
   .sort();

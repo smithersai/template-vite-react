@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,16 @@ afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 function check() {
   return spawnSync(process.execPath, [script], { cwd, encoding: "utf8" });
 }
+
+test("rejects a symlink even when another real chunk passes the budget", () => {
+  mkdirSync(join(cwd, "dist"));
+  writeFileSync(join(cwd, "dist/main.js"), "export {}");
+  writeFileSync(join(cwd, "chunk.js"), "x".repeat(240000));
+  symlinkSync("../chunk.js", join(cwd, "dist/lazy.js"));
+  const result = check();
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("dist/lazy.js");
+});
 
 test("fails when dist is missing", () => {
   const result = check();
