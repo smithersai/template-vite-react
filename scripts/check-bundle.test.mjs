@@ -19,11 +19,18 @@ function check() {
   return spawnSync(process.execPath, [script], { cwd, encoding: "utf8" });
 }
 
-test("requires a build containing JavaScript", () => {
-  expect(check().stderr).toContain("Missing dist");
+test("fails when dist is missing", () => {
+  const result = check();
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("Missing dist. Run pnpm build first.");
+});
+
+test("fails when dist contains only a source map", () => {
   mkdirSync(join(cwd, "dist"));
   writeFileSync(join(cwd, "dist/main.js.map"), "{}");
-  expect(check().stderr).toContain("No JavaScript");
+  const result = check();
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("No JavaScript found in dist. Run pnpm build first.");
 });
 
 test("sums each chunk's own gzip size and skips source maps", () => {
