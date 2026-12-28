@@ -38,3 +38,13 @@ For intentional growth, review the per-file changes, adjust `budgets` in
 [scripts/check-bundle.mjs](scripts/check-bundle.mjs), update the table, and
 rerun `pnpm check:bundle` and `pnpm test`. The regular `pnpm build` stays
 independent of the starter limits.
+
+## Tested behavior
+
+<!-- smithers:examples -->
+- Exactly 230000 raw JavaScript bytes fit. One more byte exceeds the budget. [Test](https://github.com/smithersai/template-vite-react/blob/main/scripts/limits.test.mjs#L15)
+- Exactly 2048 raw CSS bytes fit. One more byte exceeds the budget. [Test](https://github.com/smithersai/template-vite-react/blob/main/scripts/limits.test.mjs#L15)
+<!-- tests 5d547b16d0455199955d003ace68d82e115805ef88c3bda5a3c239e8860dc3d7 -->
+<!-- /smithers:examples -->
+
+[Refresh these examples](https://github.com/smithersai/action/blob/40d0826e9f0fab38e189aa64ab8fa6a25af23303/docs/README.md) after changing the tests.

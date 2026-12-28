@@ -1,0 +1,6 @@
+{
+  "$repository": "smithersai/template-vite-react",
+  "README.md": [
+    "scripts/limits.test.mjs"
+  ]
+}
