@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node counter.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

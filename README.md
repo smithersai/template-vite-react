@@ -19,6 +19,20 @@ Edit [App.tsx](src/App.tsx) to change the counter and [App.css](src/App.css) to 
 
 Run `pnpm test` to check the counter with Vitest and Testing Library. Run `pnpm build` to type-check the project and write a production build to `dist/`. Use `pnpm preview` to serve that build locally.
 
+### Check button presses in Chromium
+
+After installing the starter, run these commands from the project root.
+The first two install the separate browser test tools and headless Chromium.
+
+```sh
+pnpm --dir tests/browser install --frozen-lockfile
+pnpm --dir tests/browser exec playwright-core install chromium --only-shell
+pnpm build
+pnpm --dir tests/browser test
+```
+
+The check starts and stops a local preview. Tab should focus the button, and Enter and Space should each add one. Holding a click one pixel inside either side and releasing without moving should also add one. After style changes, rerun the last two commands.
+
 ## Production bundle size
 
 Run `pnpm install --frozen-lockfile` once. Both `pnpm build` and
@@ -37,8 +51,8 @@ separately with Node's default gzip settings to estimate response body sizes.
 
 | Asset | Raw bytes | Raw limit | Gzip bytes | Gzip limit |
 | --- | ---: | ---: | ---: | ---: |
-| JavaScript | 218,887 | 230,000 | 67,665 | 71,500 |
-| CSS | 1,542 | 2,048 | 682 | 1,024 |
+| JavaScript | 218,887 | 230,000 | 67,630 | 71,500 |
+| CSS | 1,657 | 2,048 | 704 | 1,024 |
 
 These measurements use the locked dependencies and Node 26.5.0. Both checks
 require at least one JavaScript file with non-whitespace content.

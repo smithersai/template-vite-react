@@ -64,12 +64,18 @@ body {
   background: color-mix(in srgb, var(--accent), var(--ink) 20%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .starter button {
-    transition: transform 120ms ease-out, background-color 140ms ease-out;
-  }
+.starter button:active {
+  background: color-mix(in srgb, var(--accent), var(--ink) 40%);
+}
 
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .starter button {
+    transition: background-color 140ms ease-out;
+  }
+}
+
+@media (forced-colors: active) {
   .starter button:active {
-    transform: scale(0.97);
+    border-style: dashed;
   }
 }
