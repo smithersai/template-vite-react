@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
@@ -8,8 +8,20 @@ const budgets = {
   CSS: { raw: 2048, gzip: 1024 },
 };
 
-if (!existsSync("dist")) {
+// lstat inspects the root itself without following links, so dangling links are caught too.
+const root = lstatSync("dist", { throwIfNoEntry: false });
+if (root?.isSymbolicLink()) {
+  console.error("Cannot measure linked build output: dist");
+  process.exit(1);
+}
+
+if (!root) {
   console.error("Missing dist. Run pnpm build first.");
+  process.exit(1);
+}
+
+if (!root.isDirectory()) {
+  console.error("Expected a directory: dist");
   process.exit(1);
 }
 
