@@ -29,10 +29,37 @@ test("rejects a symlink even when another real chunk passes the budget", () => {
   expect(result.stderr).toContain("dist/lazy.js");
 });
 
+test("rejects a dist root linked to a real directory", () => {
+  mkdirSync(join(cwd, "build"));
+  writeFileSync(join(cwd, "build/main.js"), "export {}");
+  symlinkSync("build", join(cwd, "dist"), "dir");
+  const result = check();
+  expect(result.status).toBe(1);
+  expect(result.stdout).toBe("");
+  expect(result.stderr).toBe("Cannot measure linked build output: dist\n");
+});
+
+test("rejects a dangling dist root link", () => {
+  symlinkSync("absent", join(cwd, "dist"), "dir");
+  const result = check();
+  expect(result.status).toBe(1);
+  expect(result.stdout).toBe("");
+  expect(result.stderr).toBe("Cannot measure linked build output: dist\n");
+});
+
+test("rejects a regular file at the dist root", () => {
+  writeFileSync(join(cwd, "dist"), "export {}");
+  const result = check();
+  expect(result.status).toBe(1);
+  expect(result.stdout).toBe("");
+  expect(result.stderr).toBe("Expected a directory: dist\n");
+});
+
 test("fails when dist is missing", () => {
   const result = check();
   expect(result.status).toBe(1);
-  expect(result.stderr).toContain("Missing dist. Run pnpm build first.");
+  expect(result.stdout).toBe("");
+  expect(result.stderr).toBe("Missing dist. Run pnpm build first.\n");
 });
 
 test("fails when dist contains only a source map", () => {
